@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0B0912;
+  --panel: #14111F;
+  --panel-2: #191527;
+  --line: #2A2440;
+  --line-2: #3A3155;
+  --text: #C9C2D6;
+  --text-dim: #7A7090;
+  --gold: #E2B93B;
+  --rose: #D95763;
+  --sky: #79C1E8;
+  --leaf: #6FAE4C;
+  --river: #3B6EA5;
+  --frost: #B8E6F0;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+/* ---------- retro component classes ---------- */
+
+.dg-panel {
+  background: var(--panel);
+  border: 2px solid var(--line);
+}
+
+.dg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--panel-2);
+  border: 2px solid var(--line);
+  color: var(--text);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition: background 60ms linear, color 60ms linear;
+}
+
+.dg-btn:hover {
+  border-color: var(--line-2);
+  color: #fff;
+  background: #211B33;
+}
+
+.dg-btn:active {
+  transform: translateY(1px);
+}
+
+.dg-btn.is-active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1A1408;
+  font-weight: 700;
+}
+
+.dg-btn.is-danger:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+}
+
+.dg-input {
+  width: 100%;
+  background: #0E0B17;
+  border: 2px solid var(--line);
+  color: var(--text);
+  padding: 4px 8px;
+  font-size: 12px;
+  outline: none;
+}
+
+.dg-input:focus {
+  border-color: var(--gold);
+}
+
+/* ---------- the game stage ---------- */
+
+.dg-stage {
+  position: relative;
+  background: #000;
+  border: 2px solid var(--line-2);
+  box-shadow: 0 0 0 2px #0B0912, 0 0 34px rgba(59, 110, 165, 0.18);
+}
+
+.dg-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  aspect-ratio: 16 / 9;
+  background: #0E0C14;
+}
+
+.dg-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(11, 9, 18, 0) 0px,
+    rgba(11, 9, 18, 0) 2px,
+    rgba(11, 9, 18, 0.22) 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+.dg-scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+/* ---------- code blocks in docs ---------- */
+
+.dg-code {
+  background: #0E0B17;
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #D6CFE4;
+}
+
+.dg-code::-webkit-scrollbar,
+.dg-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.dg-code::-webkit-scrollbar-thumb,
+.dg-scroll::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+}
+
+.dg-code::-webkit-scrollbar-track,
+.dg-scroll::-webkit-scrollbar-track {
+  background: var(--panel);
+}
+
+::selection {
+  background: var(--gold);
+  color: #1A1408;
+}
