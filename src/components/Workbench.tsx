@@ -190,7 +190,7 @@ export default function WorkbenchView() {
           </span>
           <span>FPS <b className="text-[var(--text)]">{status ? Math.round(status.fps) : '—'}</b></span>
           <span>
-            DEBUG <b className={status?.debug ? 'text-[var(--gold)]' : 'text-[var(--text)]'}>{status?.debug ? 'ON' : 'OFF'}</b>
+            DEBUG <b className={status?.debug ? 'text-[var(--gold)]' : 'text-[var(--text)]"}>{status?.debug ? 'ON' : 'OFF'}</b>
           </span>
           <span className="ml-auto">F1 DEBUG · SPACE/MIDDLE-DRAG PAN · {ENGINE_VERSION}</span>
         </div>
